@@ -749,8 +749,9 @@
 
         .home-brand-image {
             display: block;
-            width: 113%;
-            max-width: none;
+            width: calc(100% - 32px);
+            max-width: 100%;
+            margin: 0 auto;
             flex-shrink: 0;
             height: auto;
             object-fit: contain;
@@ -20442,6 +20443,9 @@
             let _reconhecimentoVozInstancia = null;
 
             async function alternarVoz(btnOrigem = null) {
+                if (typeof audioEstado !== 'undefined' && audioEstado !== 'parado') {
+                    pararAudio(true);
+                }
                 const btnMain = document.getElementById('btnVoiceSearch');
                 const btnHeader = document.getElementById('btnVoiceSearchHeader');
                 const input = document.getElementById('searchInput');
@@ -20698,7 +20702,178 @@
                 setTimeout(() => window.location.reload(), 1500);
             }
         </script>
-        <script src="./fcbh-audio.js"></script>
+        <!-- Menu Suspenso de Formato (Botão Direito no Versículo) -->
+    <style>
+        #verseFormatContextMenu {
+            position: fixed;
+            z-index: 999999;
+            display: none;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            background: transparent;
+            border-radius: 16px;
+            min-width: 220px;
+        }
+        #verseFormatContextMenu .vfm-title {
+            color: var(--text-main, #1f2937);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        #verseFormatContextMenu .vfm-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 999px;
+            background: #f5f5f5 !important;
+            color: #1f2937 !important;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+            transition: background 0.15s ease, transform 0.1s ease;
+            text-align: left;
+        }
+        #verseFormatContextMenu .vfm-btn:hover {
+            background: #ffffff;
+        }
+        #verseFormatContextMenu .vfm-btn:active {
+            transform: scale(0.97);
+        }
+        #verseFormatContextMenu .vfm-close-wrap {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 4px;
+        }
+        #verseFormatContextMenu .vfm-close {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+            background: rgba(31, 41, 55, 0.85) !important;
+            color: #ffffff !important;
+            font-size: 1.2rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+        }
+        #verseFormatContextMenu .vfm-close:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+    </style>
+
+    <div id="verseFormatContextMenu" role="menu" aria-label="Escolha o formato">
+        <div class="vfm-title">Ações</div>
+        <button type="button" class="vfm-btn" id="vfmOuvirTexto">🎧 Ouvir texto</button>
+        <button type="button" class="vfm-btn" id="vfmPesquisarPalavra">🔍 Pesquisar palavra</button>
+        <button type="button" class="vfm-btn" id="vfmPesquisarVersiculo">📖 Pesquisar versículo</button>
+        <div class="vfm-close-wrap">
+            <button type="button" class="vfm-close" id="vfmFechar" aria-label="Fechar">&times;</button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const menu = document.getElementById('verseFormatContextMenu');
+            let targetVerseEl = null;
+
+            function fecharMenuFormato() {
+                if (menu) menu.style.display = 'none';
+            }
+
+            function obterTextoVerso(el) {
+                if (!el) return '';
+                const clone = el.cloneNode(true);
+                clone.querySelectorAll('.verse-number, button, svg, .btn-trocar-cap-inline').forEach(x => x.remove());
+                return clone.innerText.trim();
+            }
+
+            document.addEventListener('contextmenu', function (e) {
+                const body = document.getElementById('modalLeituraBody');
+                if (!body || !body.contains(e.target)) return;
+                const verseEl = e.target.closest('.verse-item');
+                if (!verseEl) return;
+
+                e.preventDefault();
+                e.stopPropagation();
+                targetVerseEl = verseEl;
+
+                if (!verseEl.classList.contains('verse-highlighted') && !verseEl.classList.contains('selected')) {
+                    body.querySelectorAll('.verse-item.verse-highlighted, .verse-item.selected').forEach(v => v.classList.remove('verse-highlighted', 'selected'));
+                    verseEl.classList.add('verse-highlighted');
+                }
+
+                menu.style.display = 'flex';
+                const mw = menu.offsetWidth || 225;
+                const mh = menu.offsetHeight || 240;
+                const left = Math.min(e.clientX, window.innerWidth - mw - 12);
+                const top = Math.min(e.clientY, window.innerHeight - mh - 12);
+                menu.style.left = Math.max(12, left) + 'px';
+                menu.style.top = Math.max(12, top) + 'px';
+            });
+
+            document.addEventListener('click', function (e) {
+                if (menu && menu.style.display === 'flex' && !menu.contains(e.target)) {
+                    fecharMenuFormato();
+                }
+            });
+
+            document.getElementById('vfmFechar')?.addEventListener('click', fecharMenuFormato);
+
+            document.getElementById('vfmOuvirTexto')?.addEventListener('click', function () {
+                fecharMenuFormato();
+                if (typeof toggleLeituraVoz === 'function') {
+                    toggleLeituraVoz();
+                } else if (typeof iniciarOuAlternarAudio === 'function') {
+                    iniciarOuAlternarAudio();
+                }
+            });
+
+            document.getElementById('vfmPesquisarPalavra')?.addEventListener('click', function () {
+                const selText = (window.getSelection ? window.getSelection().toString().trim() : '');
+                const txt = selText || obterTextoVerso(targetVerseEl).split(/\s+/)[0] || '';
+                fecharMenuFormato();
+                if (!txt) return;
+                const input = document.getElementById('searchInput');
+                if (input) {
+                    input.value = txt;
+                    if (typeof fecharModalLeitura === 'function') fecharModalLeitura();
+                    if (typeof buscarTexto === 'function') buscarTexto();
+                } else if (typeof mostrarToast === 'function') {
+                    mostrarToast('Pesquisando: ' + txt);
+                }
+            });
+
+            document.getElementById('vfmPesquisarVersiculo')?.addEventListener('click', function () {
+                const txt = obterTextoVerso(targetVerseEl);
+                fecharMenuFormato();
+                if (!txt) return;
+                const termo = txt.length > 60 ? txt.slice(0, 60) : txt;
+                const input = document.getElementById('searchInput');
+                if (input) {
+                    input.value = termo;
+                    if (typeof fecharModalLeitura === 'function') fecharModalLeitura();
+                    if (typeof buscarTexto === 'function') buscarTexto();
+                } else if (typeof mostrarToast === 'function') {
+                    mostrarToast('Pesquisando versículo...');
+                }
+            });
+        })();
+    </script>
+    <script src="./fcbh-audio.js"></script>
 </body>
 
 </html>
