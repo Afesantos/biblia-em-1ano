@@ -12559,16 +12559,7 @@
             function monitorarSelecaoTexto() {
                 const body = document.getElementById('modalLeituraBody');
                 const modal = document.getElementById('modalLeitura');
-                if (!body) return;
-
-                // Desabilita menu de contexto nativo apenas na tela de leitura
-                const bloquearContexto = (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    return false;
-                };
-                if (modal) modal.addEventListener('contextmenu', bloquearContexto);
-                body.addEventListener('contextmenu', bloquearContexto);
+                if (!body) retur                // Contexto liberado para exibir o menu suspenso de ações do verso
 
                 let ultimoToqueVerso = { el: null, time: 0 };
 
@@ -20801,6 +20792,27 @@
                 return clone.innerText.trim();
             }
 
+                        function abrirMenuVerso(verseEl, clientX, clientY) {
+                const body = document.getElementById('modalLeituraBody');
+                if (!verseEl) return;
+                targetVerseEl = verseEl;
+
+                if (!verseEl.classList.contains('verse-highlighted') && !verseEl.classList.contains('selected')) {
+                    if (body) {
+                        body.querySelectorAll('.verse-item.verse-highlighted, .verse-item.selected').forEach(v => v.classList.remove('verse-highlighted', 'selected'));
+                    }
+                    verseEl.classList.add('verse-highlighted');
+                }
+
+                menu.style.display = 'flex';
+                const mw = menu.offsetWidth || 225;
+                const mh = menu.offsetHeight || 240;
+                const left = Math.min(clientX, window.innerWidth - mw - 12);
+                const top = Math.min(clientY, window.innerHeight - mh - 12);
+                menu.style.left = Math.max(12, left) + 'px';
+                menu.style.top = Math.max(12, top) + 'px';
+            }
+
             document.addEventListener('contextmenu', function (e) {
                 const body = document.getElementById('modalLeituraBody');
                 if (!body || !body.contains(e.target)) return;
@@ -20809,21 +20821,49 @@
 
                 e.preventDefault();
                 e.stopPropagation();
-                targetVerseEl = verseEl;
-
-                if (!verseEl.classList.contains('verse-highlighted') && !verseEl.classList.contains('selected')) {
-                    body.querySelectorAll('.verse-item.verse-highlighted, .verse-item.selected').forEach(v => v.classList.remove('verse-highlighted', 'selected'));
-                    verseEl.classList.add('verse-highlighted');
-                }
-
-                menu.style.display = 'flex';
-                const mw = menu.offsetWidth || 225;
-                const mh = menu.offsetHeight || 240;
-                const left = Math.min(e.clientX, window.innerWidth - mw - 12);
-                const top = Math.min(e.clientY, window.innerHeight - mh - 12);
-                menu.style.left = Math.max(12, left) + 'px';
-                menu.style.top = Math.max(12, top) + 'px';
+                abrirMenuVerso(verseEl, e.clientX, e.clientY);
             });
+
+            // Long press support for touch devices (Android / Mobile)
+            let touchTimer = null;
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            document.addEventListener('touchstart', function (e) {
+                const body = document.getElementById('modalLeituraBody');
+                if (!body || !body.contains(e.target)) return;
+                const verseEl = e.target.closest('.verse-item');
+                if (!verseEl) return;
+
+                if (e.touches && e.touches.length === 1) {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+
+                    if (touchTimer) clearTimeout(touchTimer);
+                    touchTimer = setTimeout(() => {
+                        abrirMenuVerso(verseEl, touchStartX, touchStartY);
+                        if (navigator.vibrate) navigator.vibrate(40);
+                    }, 500);
+                }
+            }, { passive: true });
+
+            document.addEventListener('touchmove', function (e) {
+                if (touchTimer && e.touches && e.touches.length === 1) {
+                    const dx = Math.abs(e.touches[0].clientX - touchStartX);
+                    const dy = Math.abs(e.touches[0].clientY - touchStartY);
+                    if (dx > 10 || dy > 10) {
+                        clearTimeout(touchTimer);
+                        touchTimer = null;
+                    }
+                }
+            }, { passive: true });
+
+            document.addEventListener('touchend', function (e) {
+                if (touchTimer) {
+                    clearTimeout(touchTimer);
+                    touchTimer = null;
+                }
+            }, { passive: true });
 
             document.addEventListener('click', function (e) {
                 if (menu && menu.style.display === 'flex' && !menu.contains(e.target)) {
