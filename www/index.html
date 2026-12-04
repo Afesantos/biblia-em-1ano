@@ -20865,11 +20865,14 @@
                 }
             }, { passive: true });
 
-            document.addEventListener('click', function (e) {
+            function fecharSeClicouFora(e) {
                 if (menu && menu.style.display === 'flex' && !menu.contains(e.target)) {
                     fecharMenuFormato();
                 }
-            });
+            }
+            document.addEventListener('click', fecharSeClicouFora);
+            document.addEventListener('pointerdown', fecharSeClicouFora);
+            document.addEventListener('touchstart', fecharSeClicouFora, { passive: true });
 
             document.getElementById('vfmFechar')?.addEventListener('click', fecharMenuFormato);
 
