@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download - Planos de Leitura Bíblica</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px 28px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .icon {
+            font-size: 54px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: 1.4rem;
+            color: #0f172a;
+            margin: 0 0 8px 0;
+        }
+        p {
+            font-size: 0.95rem;
+            color: #64748b;
+            margin: 0 0 24px 0;
+            line-height: 1.5;
+        }
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            transition: all 0.2s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .btn-download:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        .file-info {
+            margin-top: 18px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">📑</div>
+        <h1>Planos de Leitura Bíblica</h1>
+        <p>Documento oficial completo com as informações e especificações de todos os 8 planos de leitura do aplicativo.</p>
+        
+        <a href="Planos_de_Leitura_Biblica.doc" download="Planos_de_Leitura_Biblica.doc" class="btn-download">
+            📥 Baixar Arquivo (.doc)
+        </a>
+
+        <div class="file-info">
+            Arquivo: <strong>Planos_de_Leitura_Biblica.doc</strong> &bull; Compatível com Microsoft Word, Google Docs e LibreOffice
+        </div>
+    </div>
+</body>
+</html>
