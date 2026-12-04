@@ -302,6 +302,11 @@ O aplicativo conta com um **assistente visual e interativo em tela cheia com 6 e
 
 ### C. Motor de Áudio Text-to-Speech (TTS) com Controles no Rodapé
 - **Leitura Sequencial do Texto Bíblico da Tela:** Sintetizador nativo `window.speechSynthesis` em `pt-BR` que extrai os versículos do capítulo visível e executa a reprodução em fila sequencial versículo por versículo.
+- **Menu de Contexto do Verso (`#verseFormatContextMenu`):** Ativado por clique com botão direito no desktop ou por toque longo (hold de 500ms com feedback tátil de vibração) em dispositivos móveis/Android. Conta com fechar ao clicar/tocar fora e as seguintes ações:
+  - **🎧 Ouvir texto:** Inicia instantaneamente a reprodução do áudio (TTS) a partir do versículo selecionado ou tocado.
+  - **🔍 Pesquisar palavra:** Realiza busca imediata da palavra no Google (`window.open`).
+  - **📖 Pesquisar versículo:** Realiza busca imediata do versículo completo no Google (`window.open`).
+- **Personalização Vocal por Pitch e Formantes (Offline):** Ajuste de frequência fundamental (pitch), equalização e velocidade da síntese para timbre afinado com as características da voz real do usuário.
 - **Máquina de Estados de Áudio (`audioEstado`):**
   - **Parado (`'parado'`):** Ícone de Play (`▶`), pronto para iniciar a leitura a partir do versículo 1.
   - **Tocando (`'tocando'`):** Ícone muda dinamicamente para Pause (`⏸`), botão com gradiente verde esmeralda vibrante e pulso suave.

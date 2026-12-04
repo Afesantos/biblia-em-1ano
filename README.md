@@ -29,8 +29,12 @@ Aplicativo móvel e web desenvolvido para incentivar e manter o hábito da **lei
    - Continuidade de leitura diária com validação progressiva (Dia D, D+1, D+2...).
    - Navegação por anos configurável na tela de Ajustes (padrão: 2 anos antes até 2 anos futuros).
 
-3. **Motor de Leitura em Voz Alta (TTS Inteligente):**
+3. **Motor de Leitura em Voz Alta (TTS Inteligente) & Menu de Contexto:**
    - Controles de áudio no rodapé da leitura: **Ouvir/Pausar/Continuar (`▶`/`⏸`)**, contador do versículo e progresso do capítulo.
+   - **Menu de Contexto do Verso (`#verseFormatContextMenu`):** Acionado por clique com botão direito no desktop ou toque longo (hold de 500ms com vibração háptica) em dispositivos móveis/Android. Fecha instantaneamente ao clicar/tocar fora.
+     - **Ouvir texto:** Inicia a reprodução de áudio diretamente a partir do versículo selecionado/tocado.
+     - **Pesquisar palavra / versículo:** Realiza busca direta no Google em nova aba.
+   - **Personalização Vocal por Pitch e Formantes (Offline):** Ajuste de frequência fundamental (pitch) e formantes para timbre alinhado à voz real do usuário.
    - Ao iniciar com um versículo selecionado, continua a leitura dali até o fim do capítulo atual.
    - Destaque em tempo real do versículo em leitura com rolagem suave e heartbeat anti-suspensão para Android.
    - Versículo selecionado com bordas em degradê cinza, texto em negrito azul-marinho e número do versículo destacado.
