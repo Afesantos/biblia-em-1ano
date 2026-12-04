@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bíblia em 1 Ano</string>
+    <string name="title_activity_main">Bíblia em 1 Ano</string>
+    <string name="package_name">br.org.afesantos.bibliaem1ano</string>
+    <string name="custom_url_scheme">br.org.afesantos.bibliaem1ano</string>
+    <string name="server_client_id">286472180386-uh1s2a2sn2a2k9crr7ve7n9v1rki72tc.apps.googleusercontent.com</string>
+</resources>

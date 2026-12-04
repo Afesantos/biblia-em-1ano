@@ -1,0 +1,495 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset="utf-8">
+<title>Planos de Leitura Bíblica - Buscador Bíblico 50+</title>
+<!--[if gte mso 9]>
+<xml>
+ <w:WordDocument>
+  <w:View>Print</w:View>
+  <w:Zoom>100</w:Zoom>
+  <w:DoNotOptimizeForBrowser/>
+ </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page {
+    size: A4;
+    margin: 2.0cm 2.0cm 2.0cm 2.0cm;
+    mso-page-orientation: portrait;
+  }
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1e293b;
+    background-color: #ffffff;
+  }
+  h1 {
+    color: #1e3a8a;
+    font-size: 22pt;
+    font-weight: 800;
+    border-bottom: 3px solid #2563eb;
+    padding-bottom: 8px;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+  h2 {
+    color: #1e40af;
+    font-size: 15pt;
+    font-weight: 700;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    border-left: 5px solid #3b82f6;
+    padding-left: 10px;
+    background-color: #eff6ff;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  h3 {
+    color: #0f172a;
+    font-size: 12pt;
+    font-weight: 700;
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+  p {
+    margin-top: 4px;
+    margin-bottom: 10px;
+    text-align: justify;
+  }
+  .lead {
+    font-size: 12pt;
+    font-weight: 500;
+    color: #334155;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 9pt;
+    font-weight: 700;
+    border-radius: 4px;
+    color: #ffffff;
+    background-color: #2563eb;
+    margin-right: 4px;
+  }
+  .card-plano {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    background-color: #ffffff;
+    page-break-inside: avoid;
+  }
+  .card-header {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #0f172a;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+  }
+  .table-custom {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 16px;
+    font-size: 10pt;
+  }
+  .table-custom th {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    text-align: left;
+    padding: 8px 10px;
+    font-weight: 700;
+    border: 1px solid #1e3a8a;
+  }
+  .table-custom td {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  .table-custom tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  .highlight-box {
+    background-color: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 10.5pt;
+    color: #166534;
+  }
+  .info-box {
+    background-color: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 10.5pt;
+    color: #1e40af;
+  }
+  .warning-box {
+    background-color: #fffbeb;
+    border-left: 4px solid #d97706;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 10.5pt;
+    color: #92400e;
+  }
+  ul, ol {
+    margin-top: 4px;
+    margin-bottom: 10px;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  .footer-doc {
+    margin-top: 30px;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 10px;
+    font-size: 9pt;
+    color: #64748b;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<h1>📖 Guia Oficial dos Planos de Leitura Bíblica</h1>
+<div class="lead">
+  <strong>Aplicativo:</strong> Buscador Bíblico 50+ / Bíblia em 1 Ano &bull; <strong>Edição Oficial:</strong> 2026<br>
+  <strong>Objetivo:</strong> Documentar em detalhes todos os <strong>8 modelos de planos de leitura</strong> integrados ao aplicativo, suas opções de personalização, módulos temáticos, ritmos diários, flexibilidade de cronograma e recursos devocionais inteligentes.
+</div>
+
+<h2>1. Visão Geral da Arquitetura de Planos</h2>
+<p>
+  O aplicativo foi projetado com foco especial em <strong>clareza, acessibilidade para o público sênior (50+) e máxima flexibilidade espiritual</strong>. Reconhecendo que cada leitor possui uma rotina, tempo disponível e interesse devocional diferente, o sistema oferece <strong>8 modelos completos de leitura bíblica</strong> que podem, inclusive, ser ativados simultaneamente.
+</p>
+
+<div class="info-box">
+  <strong>Diferenciais Principais do Sistema de Leitura:</strong>
+  <ul>
+    <li><strong>Multi-Planos Simultâneos:</strong> O usuário pode manter ativo um plano de leitura do Novo Testamento ao mesmo tempo em que estuda o Plano Cronológico ou a Parashá semanal.</li>
+    <li><strong>Ajuste de Data de Início e Ritmo Diário:</strong> Possibilidade de iniciar em qualquer dia do ano, sem ficar "atrasado" em relação a um calendário fixo.</li>
+    <li><strong>Aderência Temporal e Projeção Inteligente:</strong> O aplicativo calcula automaticamente a data estimada de término conforme o ritmo real de leitura do usuário.</li>
+    <li><strong>Modo 50+ e Acessibilidade:</strong> Botões grandes, textos com contraste otimizado, áudio narração (Text-to-Speech) integrada e modo de leitura focado sem distrações.</li>
+  </ul>
+</div>
+
+<h2>2. Tabela Resumo dos 8 Planos de Leitura</h2>
+
+<table class="table-custom">
+  <thead>
+    <tr>
+      <th>Ícone / Plano</th>
+      <th>Conteúdo / Escopo</th>
+      <th>Duração Típica</th>
+      <th>Ritmo Diário</th>
+      <th>Foco Principal</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>🔥 Cronograma 365</strong><br><small>(PlanoBiblia365)</small></td>
+      <td>Toda a Bíblia (4 Blocos: AT, NT, Salmos e Provérbios)</td>
+      <td>1, 2 ou 3 Anos</td>
+      <td>4 leituras por dia ou adaptado por modo</td>
+      <td>Devocional integral com assistência e reflexões diárias geradas por IA.</td>
+    </tr>
+    <tr>
+      <td><strong>🕊️ Somente N.T.</strong><br><small>(PlanoNovoTestamento)</small></td>
+      <td>260 Capítulos<br>27 Livros (Mt a Ap)</td>
+      <td>65 a 260 dias</td>
+      <td>1 a 4 caps/dia<br>(5, 6 ou 7 dias/sem)</td>
+      <td>Imersão na vida de Cristo, atos dos apóstolos e cartas pastorais.</td>
+    </tr>
+    <tr>
+      <td><strong>📜 Somente A.T.</strong><br><small>(PlanoAntigoTestamento)</small></td>
+      <td>929 Capítulos<br>39 Livros (Gn a Ml)</td>
+      <td>186 a 465 dias</td>
+      <td>2 a 5 caps/dia<br>(5, 6 ou 7 dias/sem)</td>
+      <td>Compreensão profunda das origens, história de Israel, poesia e profetas.</td>
+    </tr>
+    <tr>
+      <td><strong>✝️ Somente os Evangelhos</strong><br><small>(PlanoEvangelhos)</small></td>
+      <td>89 Capítulos<br>4 Evangelhos (Mt, Mc, Lc, Jo)</td>
+      <td>18 a 30 dias</td>
+      <td>3 a 5 caps/dia<br>(5, 6 ou 7 dias/sem)</td>
+      <td>Leitura rápida, intensiva e focada nos quatro relatos da vida de Jesus.</td>
+    </tr>
+    <tr>
+      <td><strong>🗺️ Cronológico Histórico</strong><br><small>(PlanoCronologico)</small></td>
+      <td>365 Blocos Diários<br>7 Módulos Históricos</td>
+      <td>365 dias (flexível)</td>
+      <td>1 bloco temático/dia (versículos correlatos)</td>
+      <td>Leitura na ordem real em que os eventos bíblicos aconteceram.</td>
+    </tr>
+    <tr>
+      <td><strong>✡️ Plano Parashá (Torá)</strong><br><small>(PlanoParasha)</small></td>
+      <td>54 Porções Semanais<br>Pentateuco (Gn a Dt)</td>
+      <td>54 semanas (~1 ano)</td>
+      <td>7 leituras diárias (Aliyot) por semana</td>
+      <td>Ciclo milenar judaico de leitura semanal da Torá com nomes hebraicos.</td>
+    </tr>
+    <tr>
+      <td><strong>⭐ Padrão do APP</strong><br><small>(PlanoPIBJI)</small></td>
+      <td>Bíblia Completa (1.189 Capítulos)</td>
+      <td>365 dias</td>
+      <td>3 a 4 caps/dia (AT + NT combinados)</td>
+      <td>Equilíbrio diário entre Antigo e Novo Testamento para evitar cansaço.</td>
+    </tr>
+    <tr>
+      <td><strong>📖 Sequencial Contínuo</strong><br><small>(PlanoAPP)</small></td>
+      <td>Bíblia Completa (1.189 Capítulos)</td>
+      <td>365 dias</td>
+      <td>3 a 4 caps/dia sequenciais (Gn a Ap)</td>
+      <td>Leitura clássica direta do primeiro capítulo ao último sem saltos.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Detalhamento Técnico e Estrutural de Cada Plano</h2>
+
+<!-- PLANO 1 -->
+<div class="card-plano">
+  <div class="card-header">
+    🔥 1. Cronograma 365 (Bíblia 365 em 4 Blocos + Modos + IA)
+  </div>
+  <p>
+    <strong>Identificador do Motor:</strong> <code>PlanoBiblia365</code> &bull; <strong>Arquivo Engine:</strong> <code>biblia365_engine.js</code>
+  </p>
+  <p>
+    Este é o plano devocional mais rico e estruturado do aplicativo. Ele organiza as Escrituras em <strong>4 blocos diários distintos</strong> (Antigo Testamento, Novo Testamento, Salmos e Provérbios), garantindo que o leitor receba uma dieta espiritual balanceada todos os dias.
+  </p>
+  
+  <h3>Submodos de Leitura Disponíveis:</h3>
+  <ul>
+    <li><strong>1. Integral em 1 Ano (Padrão):</strong> 4 blocos completos lidos em um único momento diário (365 dias).</li>
+    <li><strong>2. Divisão Manhã & Noite:</strong> Divide o cronograma diário em dois momentos devocionais: pela manhã lê-se o Novo Testamento e Salmos; à noite, lê-se o Antigo Testamento e Provérbios.</li>
+    <li><strong>3. Plano em 2 Anos (Suave):</strong> Conteúdo distribuído em 24 meses. No Ano 1 lê-se Antigo Testamento e Provérbios; no Ano 2 lê-se Novo Testamento e Salmos.</li>
+    <li><strong>4. Plano em 3 Anos (Aprofundado):</strong> Ano 1 focado no Antigo Testamento; Ano 2 no Novo Testamento; Ano 3 nos Salmos e Provérbios.</li>
+    <li><strong>5. Louvor e Sabedoria em 1 Ano:</strong> Leitura exclusiva dos livros poéticos de Salmos e Provérbios durante os 365 dias do ano.</li>
+  </ul>
+
+  <h3>Assistente de Reflexão Devocional com Inteligência Artificial:</h3>
+  <p>
+    Para cada dia do plano, o aplicativo disponibiliza uma aba de <strong>Reflexão Empática</strong> que sintetiza as 4 leituras do dia em 3 pilares:
+  </p>
+  <ol>
+    <li><em>Mensagem Central do Dia:</em> Síntese harmonizada dos 4 blocos.</li>
+    <li><em>Aplicação Prática:</em> Como viver a mensagem na rotina diária, na família e no trabalho.</li>
+    <li><em>Oração Guiada:</em> Proposta de oração devocional baseada nos versículos lidos.</li>
+  </ol>
+</div>
+
+<!-- PLANO 2 -->
+<div class="card-plano">
+  <div class="card-header">
+    🕊️ 2. Somente o Novo Testamento (260 Capítulos)
+  </div>
+  <p>
+    <strong>Identificador do Motor:</strong> <code>PlanoNovoTestamento</code> &bull; <strong>Arquivo Engine:</strong> <code>novo_testamento_engine.js</code>
+  </p>
+  <p>
+    Plano focado na Nova Aliança, cobrindo os 27 livros do Novo Testamento, de Mateus a Apocalipse (260 capítulos no total). É perfeito para novos convertidos ou leitores que desejam aprofundar sua caminhada em Cristo.
+  </p>
+  
+  <h3>Divisão Canônica por Seções:</h3>
+  <ul>
+    <li><strong>Os Quatro Evangelhos (89 Caps):</strong> Mateus (28), Marcos (16), Lucas (24) e João (21).</li>
+    <li><strong>História da Igreja (28 Caps):</strong> Atos dos Apóstolos.</li>
+    <li><strong>Epístolas Paulinas (87 Caps):</strong> De Romanos a Filemom (14 cartas com ricas orientações teológicas).</li>
+    <li><strong>Epístolas Gerais (34 Caps):</strong> Hebreus, Tiago, 1 e 2 Pedro, 1, 2 e 3 João e Judas.</li>
+    <li><strong>Profecia e Glória (22 Caps):</strong> Apocalipse.</li>
+  </ul>
+
+  <h3>Opções de Ritmo e Duração:</h3>
+  <ul>
+    <li><strong>1 capítulo por dia:</strong> Duração de aproximadamente 260 dias.</li>
+    <li><strong>2 capítulos por dia:</strong> Duração de aproximadamente 130 dias.</li>
+    <li><strong>3 capítulos por dia:</strong> Duração de aproximadamente 87 dias.</li>
+    <li><strong>4 capítulos por dia:</strong> Duração de aproximadamente 65 dias (~2 meses).</li>
+    <li><strong>Frequência Semanal:</strong> 7 dias (Diário), 6 dias (Segunda a Sábado) ou 5 dias (Segunda a Sexta).</li>
+  </ul>
+</div>
+
+<!-- PLANO 3 -->
+<div class="card-plano">
+  <div class="card-header">
+    📜 3. Somente o Antigo Testamento (929 Capítulos)
+  </div>
+  <p>
+    <strong>Identificador do Motor:</strong> <code>PlanoAntigoTestamento</code> &bull; <strong>Arquivo Engine:</strong> <code>antigo_testamento_engine.js</code>
+  </p>
+  <p>
+    Abrange todos os 39 livros do Antigo Testamento (929 capítulos), desde a Criação em Gênesis até as profecias finais de Malaquias.
+  </p>
+
+  <h3>Estrutura das 5 Grandes Seções:</h3>
+  <ul>
+    <li><strong>Pentateuco / Torá (187 Caps):</strong> Gênesis, Êxodo, Levítico, Números e Deuteronômio.</li>
+    <li><strong>Livros Históricos (249 Caps):</strong> De Josué a Ester (12 livros narrando a trajetória da nação de Israel).</li>
+    <li><strong>Poéticos e Sapienciais (243 Caps):</strong> Jó, Salmos, Provérbios, Eclesiastes e Cânticos.</li>
+    <li><strong>Profetas Maiores (183 Caps):</strong> Isaías, Jeremias, Lamentações, Ezequiel e Daniel.</li>
+    <li><strong>Profetas Menores (67 Caps):</strong> De Oséias a Malaquias (12 profetas).</li>
+  </ul>
+
+  <h3>Opções de Ritmo:</h3>
+  <ul>
+    <li><strong>2 caps/dia:</strong> ~465 dias &bull; <strong>3 caps/dia:</strong> ~310 dias &bull; <strong>4 caps/dia:</strong> ~233 dias &bull; <strong>5 caps/dia:</strong> ~186 dias (~6 meses).</li>
+    <li>Frequência configurável para 7, 6 ou 5 dias por semana.</li>
+  </ul>
+</div>
+
+<!-- PLANO 4 -->
+<div class="card-plano">
+  <div class="card-header">
+    ✝️ 4. Somente os Evangelhos (89 Capítulos)
+  </div>
+  <p>
+    <strong>Identificador do Motor:</strong> <code>PlanoEvangelhos</code> &bull; <strong>Arquivo Engine:</strong> <code>evangelhos_engine.js</code>
+  </p>
+  <p>
+    Plano intensivo e focado exclusivamente nos quatro evangelhos que retratam os passos, parábolas, ensinamentos, milagres, morte e ressurreição de Jesus Cristo.
+  </p>
+  
+  <h3>Livros e Ênfases Teológicas:</h3>
+  <ul>
+    <li><strong>Mateus (28 Caps):</strong> <em>Jesus, o Messias e Rei Prometido.</em> Ênfase no cumprimento profético e Reino dos Céus.</li>
+    <li><strong>Marcos (16 Caps):</strong> <em>Jesus, o Servo em Ação.</em> Narrativa ágil, repleta de autoridade e milagres.</li>
+    <li><strong>Lucas (24 Caps):</strong> <em>Jesus, o Filho do Homem.</em> Compaixão com os necessitados, parábolas da graça e acolhimento.</li>
+    <li><strong>João (21 Caps):</strong> <em>Jesus, o Verbo Eterno.</em> Profunda revelação da divindade de Cristo e da vida eterna.</li>
+  </ul>
+
+  <h3>Opções de Ritmo:</h3>
+  <ul>
+    <li><strong>3 caps/dia:</strong> Conclusão em ~30 dias (1 mês).</li>
+    <li><strong>4 caps/dia:</strong> Conclusão em ~23 dias.</li>
+    <li><strong>5 caps/dia:</strong> Conclusão em ~18 dias.</li>
+  </ul>
+</div>
+
+<!-- PLANO 5 -->
+<div class="card-plano">
+  <div class="card-header">
+    🗺️ 5. Plano Cronológico Histórico (365 Blocos em 7 Módulos)
+  </div>
+  <p>
+    <strong>Identificador do Motor:</strong> <code>PlanoCronologico</code> &bull; <strong>Arquivo Engine:</strong> <code>cronologico_engine.js</code>
+  </p>
+  <p>
+    Em vez da ordem canônica tradicional dos livros, este plano reorganiza a leitura na <strong>ordem cronológica exata em que os acontecimentos ocorreram na história da humanidade</strong>. Por exemplo, o livro de Jó é lido durante o período de Gênesis; os Salmos de Davi são lidos intercalados aos acontecimentos de 1 e 2 Samuel; e as profecias são lidas no contexto dos reis aos quais foram dirigidas.
+  </p>
+
+  <h3>Os 7 Módulos Histórico-Narrativos:</h3>
+  <ol>
+    <li><strong>Módulo 1: As Origens e a Era Patriarcal</strong> (Dias 1 a 28 | 92 caps)<br>
+    <em>Criação até ~1800 a.C.</em> &bull; Gênesis 1–50 e Jó 1–42. A criação, a queda, o dilúvio, a fé inabalável de Jó e a aliança com Abraão, Isaque, Jacó e José.</li>
+    
+    <li><strong>Módulo 2: O Êxodo, a Lei e o Deserto</strong> (Dias 29 a 78 | 138 caps)<br>
+    <em>~1446 a ~1406 a.C.</em> &bull; Êxodo, Levítico, Números, Deuteronômio e Salmo 90. Libertação do Egito, as tábuas da Lei no Sinai, o Tabernáculo e a peregrinação no deserto.</li>
+    
+    <li><strong>Módulo 3: Conquista, Juízes e Reino Unido</strong> (Dias 79 a 158 | 260 caps)<br>
+    <em>~1406 a ~930 a.C.</em> &bull; Josué, Juízes, Rute, 1-2 Samuel, 1 Reis 1–11, Crônicas, Salmos, Provérbios, Eclesiastes e Cantares. Posse da Terra Prometida, monarquia davídica e sabedoria de Salomão.</li>
+    
+    <li><strong>Módulo 4: Reino Dividido e Profetas Pré-Exílicos</strong> (Dias 159 a 235 | 245 caps)<br>
+    <em>~930 a ~586 a.C.</em> &bull; 1-2 Reis, 2 Crônicas 10–36, Jonas, Amós, Oséias, Isaías, Miqueias, Naum, Sofonias, Habacuque e Jeremias. A cisão entre Israel e Judá e as advertências divinas.</li>
+    
+    <li><strong>Módulo 5: Exílio e Pós-Exílio</strong> (Dias 236 a 285 | 175 caps)<br>
+    <em>~586 a ~400 a.C.</em> &bull; Lamentações, Ezequiel, Daniel, Esdras, Neemias, Ester, Ageu, Zacarias e Malaquias. Cativeiro na Babilônia, visões proféticas e a reconstrução de Jerusalém.</li>
+    
+    <li><strong>Módulo 6: Vida de Cristo (Harmonia dos Evangelhos)</strong> (Dias 286 a 325 | 89 caps)<br>
+    <em>~5 a.C. a ~30 d.C.</em> &bull; Mateus, Marcos, Lucas e João harmonizados cronologicamente passo a passo.</li>
+    
+    <li><strong>Módulo 7: Igreja Primitiva, Epístolas e Apocalipse</strong> (Dias 326 a 365 | 190 caps)<br>
+    <em>~30 a ~95 d.C.</em> &bull; Atos dos Apóstolos, todas as Epístolas paulinas e gerais intercaladas no tempo histórico de sua redação e o triunfo final em Apocalipse.</li>
+  </ol>
+</div>
+
+<!-- PLANO 6 -->
+<div class="card-plano">
+  <div class="card-header">
+    ✡️ 6. Plano Parashá (Torá / Pentateuco)
+  </div>
+  <p>
+    <strong>Identificador do Motor:</strong> <code>PlanoParasha</code> &bull; <strong>Arquivo Engine:</strong> <code>parasha_engine.js</code>
+  </p>
+  <p>
+    Baseado na tradição milenar judaica (Parashat Hashavua), este plano divide os 5 livros de Moisés em <strong>54 porções semanais</strong> que acompanham o ciclo anual que culmina em <em>Simchat Torá</em>.
+  </p>
+
+  <h3>Estrutura das Aliyot (Leituras Diárias):</h3>
+  <p>
+    Cada uma das 54 porções semanais é subdividida em <strong>7 leituras diárias (Aliyot)</strong>, da 1ª Aliá (Domingo) à 7ª Aliá (Sábado / Shabat), além do trecho especial de encerramento (<em>Maftir</em>) e a porção correspondente dos Profetas (<em>Haftará</em>).
+  </p>
+
+  <h3>Divisão por Livros:</h3>
+  <ul>
+    <li><strong>Bereshit (Gênesis):</strong> 12 Parashiot (50 capítulos) &bull; Significado: <em>"No princípio"</em>.</li>
+    <li><strong>Shemot (Êxodo):</strong> 11 Parashiot (40 capítulos) &bull; Significado: <em>"Nomes"</em>.</li>
+    <li><strong>Vayikra (Levítico):</strong> 10 Parashiot (27 capítulos) &bull; Significado: <em>"E Ele chamou"</em>.</li>
+    <li><strong>Bemidbar (Números):</strong> 10 Parashiot (36 capítulos) &bull; Significado: <em>"No deserto"</em>.</li>
+    <li><strong>Devarim (Deuteronômio):</strong> 11 Parashiot (34 capítulos) &bull; Significado: <em>"Palavras"</em>.</li>
+  </ul>
+</div>
+
+<!-- PLANO 7 -->
+<div class="card-plano">
+  <div class="card-header">
+    ⭐ 7. Padrão do APP (Balanceado / Integrado)
+  </div>
+  <p>
+    <strong>Identificador do Motor:</strong> <code>PlanoPIBJI</code>
+  </p>
+  <p>
+    Este plano é especialmente recomendado para o dia a dia por combinar trechos do Antigo e do Novo Testamento em cada leitura diária. Com isso, evita-se a sensação de cansaço durante leituras longas de listas genealógicas ou leis cerimoniais, mantendo sempre o frescor das palavras de Cristo e dos Apóstolos.
+  </p>
+  <ul>
+    <li><strong>Duração:</strong> 365 dias (1 ano completo).</li>
+    <li><strong>Escopo:</strong> 1.189 capítulos bíblicos.</li>
+    <li><strong>Ritmo Médio:</strong> 3 capítulos do AT + 1 capítulo do NT por dia.</li>
+  </ul>
+</div>
+
+<!-- PLANO 8 -->
+<div class="card-plano">
+  <div class="card-header">
+    📖 8. Leitura Sequencial Contínua (Gênesis a Apocalipse)
+  </div>
+  <p>
+    <strong>Identificador do Motor:</strong> <code>PlanoAPP</code>
+  </p>
+  <p>
+    A rota clássica e linear. Conduz o leitor diretamente de <strong>Gênesis capítulo 1 até Apocalipse capítulo 22</strong>, exatamente na ordem em que a Bíblia está encadernada.
+  </p>
+  <ul>
+    <li><strong>Duração:</strong> 365 dias (1 ano).</li>
+    <li><strong>Escopo:</strong> 1.189 capítulos (66 livros).</li>
+    <li><strong>Ritmo Diário:</strong> Média de 3 a 4 capítulos diários consecutivos.</li>
+    <li><strong>Público-alvo:</strong> Leitores que preferem a simplicidade direta sem alternância de livros.</li>
+  </ul>
+</div>
+
+<h2>4. Recursos de Apoio à Leitura no Aplicativo</h2>
+<div class="highlight-box">
+  <strong>Tecnologias e Facilidades Integradas:</strong>
+  <ul>
+    <li><strong>Áudio Player Bíblico (Text-to-Speech):</strong> Ouça qualquer capítulo do seu plano com vozes naturais e controle de velocidade.</li>
+    <li><strong>Controle de Metas & Projeção:</strong> Indicadores visuais de "Capítulos Restantes", "Percentual Lido" e "Data Projetada de Término".</li>
+    <li><strong>Certificado de Conclusão Oficial:</strong> Ao finalizar 100% de qualquer plano, o aplicativo emite um certificado de honra personalizado com nome do leitor e data.</li>
+    <li><strong>Temas Visuais Adaptados:</strong> Suporte total aos modos Claro, Escuro (Dark), Sépia e Modo Duolingo de Alta Visibilidade.</li>
+    <li><strong>Busca Bíblica Inteligente:</strong> Ferramenta de pesquisa por palavras-chave com termos fortes e versículos destacados.</li>
+  </ul>
+</div>
+
+<div class="footer-doc">
+  Documento gerado automaticamente para o aplicativo <strong>Buscador Bíblico 50+ / Bíblia em 1 Ano</strong> &bull; Arquivo: <code>Planos_de_Leitura_Biblica.doc</code>
+</div>
+
+</body>
+</html>

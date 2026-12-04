@@ -1,0 +1,138 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-kapt'
+
+android {
+    namespace "br.org.afesantos.bibliaem1ano"
+    compileSdk rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        applicationId 'br.org.afesantos.bibliaem1ano'
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    buildFeatures {
+        compose true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.14'
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+        // Inclui as bibliotecas nativas do sherpa-onnx (ARM64 e ARMV7)
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core:$androidxCoreVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+
+    // ─── Kotlin & Coroutines ─────────────────────────────────────────────────
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.24"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1"
+
+    // ─── Jetpack Compose (BOM) ───────────────────────────────────────────────
+    def composeBom = platform('androidx.compose:compose-bom:2024.09.00')
+    implementation composeBom
+    androidTestImplementation composeBom
+
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended'
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+
+    // Activity + ViewModel for Compose
+    implementation "androidx.activity:activity-compose:1.9.3"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.8.7"
+
+    // ─── DataStore Preferences ───────────────────────────────────────────────
+    implementation "androidx.datastore:datastore-preferences:1.1.1"
+
+    // ─── Media3 ExoPlayer ────────────────────────────────────────────────────
+    implementation "androidx.media3:media3-exoplayer:1.4.1"
+    implementation "androidx.media3:media3-ui:1.4.1"
+    implementation "androidx.media3:media3-common:1.4.1"
+    implementation "androidx.media3:media3-session:1.4.1"
+
+    // ─── Permissions (Accompanist) ───────────────────────────────────────────
+    implementation "com.google.accompanist:accompanist-permissions:0.36.0"
+
+    // ─── sherpa-onnx: motor de inferência local (TTS zero-shot) ─────────────
+    // OPÇÃO A — AAR local (recomendado para produção):
+    //   1. Baixe o AAR de https://github.com/k2-fsa/sherpa-onnx/releases
+    //   2. Coloque em android/app/libs/sherpa-onnx-android.aar
+    //   3. Descomente a linha abaixo:
+    // implementation(name: 'sherpa-onnx-android', ext: 'aar')
+    //
+    // OPÇÃO B — Maven (verifique se a versão existe em mavenCentral):
+    // implementation "com.github.k2-fsa:sherpa-onnx:1.10.26"
+}
+
+apply from: 'capacitor.build.gradle'
+
+tasks.register('copyCapacitorWebAssets', Copy) {
+    from "${project.rootDir}/../www"
+    into 'src/main/assets/public'
+    exclude 'vendor/piper/**'
+}
+preBuild.dependsOn 'copyCapacitorWebAssets'
+
+def generatedPiperRuntimeDir = file('src/main/assets/public/vendor/piper')
+tasks.register('removeBundledPiperRuntime', Delete) {
+    delete generatedPiperRuntimeDir
+}
+preBuild.dependsOn 'removeBundledPiperRuntime'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

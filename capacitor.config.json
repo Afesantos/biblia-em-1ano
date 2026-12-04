@@ -1,0 +1,18 @@
+{
+  "appId": "br.org.afesantos.bibliaem1ano",
+  "appName": "Bíblia em 1 Ano",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "GoogleAuth": {
+      "scopes": ["profile", "email"],
+      "serverClientId": "286472180386-uh1s2a2sn2a2k9crr7ve7n9v1rki72tc.apps.googleusercontent.com",
+      "forceCodeForRefreshToken": false
+    }
+  }
+}

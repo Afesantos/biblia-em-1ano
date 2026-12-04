@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "867019496183",
+    "project_id": "biblia-em-1-ano",
+    "storage_bucket": "biblia-em-1-ano.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:867019496183:android:ada9937dfb7a8372ffd1f2",
+        "android_client_info": {
+          "package_name": "br.org.afesantos.bibliaem1ano"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "867019496183-p5pus41j0m4qo8npnv3mncsmk8dns6a2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC4QrCbDATF5Vye-3ZMh6pCa54RMBu88Dw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "867019496183-p5pus41j0m4qo8npnv3mncsmk8dns6a2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
