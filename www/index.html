@@ -10301,9 +10301,6 @@
             function carregarRuntimePiper() {
                 return Promise.reject(new Error('Motor Piper TTS desativado em favor da Bible Brain API (FCBH).'));
             }
-                }
-                return piperRuntimePromise;
-            }
 
             function mostrarProgressoPiper(progress) {
                 if (!progress || !progress.loaded) return;
