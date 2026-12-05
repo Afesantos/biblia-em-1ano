@@ -12947,7 +12947,7 @@
                 return unicas;
             }
 
-            function abrirSeletorLivrosAmbiguos(livrosList, termoOriginal) {
+            function abrirSeletorLivrosAmbiguos(livrosList, termoOriginal, resto = '') {
                 const modal = document.getElementById('modalSeletorLivrosAmbiguos');
                 const body = document.getElementById('seletorLivrosAmbiguosBody');
                 if (!modal || !body) return;
@@ -12955,9 +12955,11 @@
                 let html = `<div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px;">Encontramos vários livros para "<b>${termoOriginal}</b>". Escolha qual deseja:</div>`;
 
                 livrosList.forEach(l => {
+                    const labelResto = resto ? ` ${resto}` : '';
+                    const restoEscapado = resto.replace(/'/g, "\\'");
                     html += `
-                        <button type="button" class="btn-book" style="width: 100%; text-align: left; padding: 12px 16px; border-radius: 12px; background: var(--card-bg); border: 1.5px solid var(--border-color); font-weight: 800; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="selecionarLivroAmbiguo('${l.abrev}')">
-                            <span>📖 ${l.nome}</span>
+                        <button type="button" class="btn-book" style="width: 100%; text-align: left; padding: 12px 16px; border-radius: 12px; background: var(--card-bg); border: 1.5px solid var(--border-color); font-weight: 800; color: var(--text-main); cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="selecionarLivroAmbiguo('${l.abrev}', '${restoEscapado}')">
+                            <span>📖 ${l.nome}${labelResto}</span>
                             <span style="font-size: 0.75rem; color: var(--primary-color); font-weight: 700; text-transform: uppercase;">Selecionar ➔</span>
                         </button>
                     `;
@@ -12967,11 +12969,11 @@
                 modal.style.display = 'flex';
             }
 
-            function selecionarLivroAmbiguo(abrev) {
+            function selecionarLivroAmbiguo(abrev, resto = '') {
                 fecharSeletorLivrosAmbiguos();
                 const inputEl = document.getElementById('searchInput');
                 if (inputEl) {
-                    inputEl.value = `${nomesLivros[abrev]} 1`;
+                    inputEl.value = `${nomesLivros[abrev]} ${resto || '1'}`;
                     buscarTexto();
                 }
             }
@@ -12988,14 +12990,17 @@
                     return;
                 }
 
-                // Reconhecimento de partes do nome do livro (ex: "Habac" -> "Habacuque", ou "Cor" -> múltipla escolha)
-                const primeiroTermo = val.trim().split(/\s+/)[0];
+                // Reconhecimento de partes do nome do livro e cap/versículos (ex: "Cor 3:16" -> exibe opções com 3:16)
+                const partes = val.trim().split(/\s+/);
+                const primeiroTermo = partes[0];
+                const resto = partes.slice(1).join(' ');
                 const matchesParciais = encontrarLivrosPorTermoParcial(primeiroTermo);
+
                 if (matchesParciais.length > 1) {
-                    abrirSeletorLivrosAmbiguos(matchesParciais, primeiroTermo);
+                    abrirSeletorLivrosAmbiguos(matchesParciais, primeiroTermo, resto);
                     return;
                 } else if (matchesParciais.length === 1 && !parseReferencia(val)) {
-                    val = `${nomesLivros[matchesParciais[0].abrev]} 1`;
+                    val = `${nomesLivros[matchesParciais[0].abrev]} ${resto || '1'}`;
                     if (inputEl) inputEl.value = val;
                 }
 
