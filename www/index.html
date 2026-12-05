@@ -12769,7 +12769,7 @@
                 if (!s) return null;
 
                 // 1. Limpeza unificada de prefixos religiosos e ruídos de fala
-                s = s.replace(/\b(?:evangelho\s*(?:segundo|de)?\s*(?:sao|s\.)?|epistola\s*(?:de\s+paulo|de\s+sao|de\s+s\.)?|carta\s*(?:de\s+paulo|de\s+sao|de\s+s\.)?|livro\s*(?:de|dos|das|do|da)?|sao|santo|santa|profeta|de\s+paulo|dos\s+apostolos|de\s+salomao|de\s+jeremias|de\s+davi)\b/gi, " ")
+                s = s.replace(/\b(?:carta\s+(?:d[oe]\s+ap[oó]stolo\s+\w+\s*)?(?:aos?|a|de)?|ep[ií]stola\s+(?:d[oe]\s+ap[oó]stolo\s+\w+\s*)?(?:aos?|a|de)?|evangelho\s*(?:segundo|de)?\s*(?:sao|s\.)?|epistola\s*(?:de\s+paulo|de\s+sao|de\s+s\.)?|carta\s*(?:de\s+paulo|de\s+sao|de\s+s\.)?|livro\s*(?:de|dos|das|do|da)?|sao|santo|santa|profeta|de\s+paulo|dos\s+apostolos|de\s+salomao|de\s+jeremias|de\s+davi)\b/gi, " ")
                     .replace(/\b(?:cantico\s+dos\s+canticos|cantares\s+de\s+salomao)\b/gi, "canticos")
                     .replace(/\b(?:atos\s+dos\s+apostolos)\b/gi, "atos")
                     .replace(/\b(?:lamentacoes\s+de\s+jeremias)\b/gi, "lamentacoes");
