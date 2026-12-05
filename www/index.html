@@ -12878,15 +12878,7 @@
                     }
                     const p = parseReferencia(val);
                     if (p) {
-                        let label = `${nomesLivros[p.abrev]} ${p.capitulo}`;
-                        if (p.versoInicio !== null) {
-                            if (p.versoInicio === p.versoFim) {
-                                label += `:${p.versoInicio}`;
-                            } else {
-                                label += `:${p.versoInicio}-${p.versoFim}`;
-                            }
-                        }
-                        mostrarFeedback(`Passagem: ${label}`, "info");
+                        mostrarFeedback(null);
                     } else {
                         mostrarFeedback(null);
                     }
