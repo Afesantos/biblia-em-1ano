@@ -12863,23 +12863,34 @@
                 return { abrev: livroEncontrado, capitulo: cap, versoInicio, versoFim };
             }
 
+            let debounceSearchTimer = null;
             function validarBuscaAoDigitar() {
-                const inputEl = document.getElementById('searchInput');
-                if (!inputEl) return;
-                const p = parseReferencia(inputEl.value);
-                if (p) {
-                    let label = `${nomesLivros[p.abrev]} ${p.capitulo}`;
-                    if (p.versoInicio !== null) {
-                        if (p.versoInicio === p.versoFim) {
-                            label += `:${p.versoInicio}`;
-                        } else {
-                            label += `:${p.versoInicio}-${p.versoFim}`;
-                        }
+                clearTimeout(debounceSearchTimer);
+                debounceSearchTimer = setTimeout(() => {
+                    const inputEl = document.getElementById('searchInput');
+                    if (!inputEl) return;
+                    const val = inputEl.value;
+                    const primeiroTermo = val.trim().split(/\s+/)[0];
+                    const matchesParciais = encontrarLivrosPorTermoParcial(primeiroTermo);
+                    if (matchesParciais.length > 1) {
+                        mostrarFeedback(`Encontrados ${matchesParciais.length} livros correspondentes`, "info");
+                        return;
                     }
-                    mostrarFeedback(`Passagem: ${label}`, "info");
-                } else {
-                    mostrarFeedback(null);
-                }
+                    const p = parseReferencia(val);
+                    if (p) {
+                        let label = `${nomesLivros[p.abrev]} ${p.capitulo}`;
+                        if (p.versoInicio !== null) {
+                            if (p.versoInicio === p.versoFim) {
+                                label += `:${p.versoInicio}`;
+                            } else {
+                                label += `:${p.versoInicio}-${p.versoFim}`;
+                            }
+                        }
+                        mostrarFeedback(`Passagem: ${label}`, "info");
+                    } else {
+                        mostrarFeedback(null);
+                    }
+                }, 120);
             }
 
             function limparInputPesquisaAosPerderFoco() {
