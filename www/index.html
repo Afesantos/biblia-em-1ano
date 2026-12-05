@@ -12763,10 +12763,35 @@
             }
             mapaLivros.sort((a, b) => b.r.source.length - a.r.source.length);
 
+            function converterNumerosPorExtenso(str) {
+                if (!str) return '';
+                let s = str;
+                const compostas = [
+                    ['cento e um', '101'], ['cento e dois', '102'], ['cento e tres', '103'], ['cento e dez', '110'], ['cento e quinze', '115'], ['cento e cinquenta', '150'],
+                    ['cem', '100'],
+                    ['noventa e nove', '99'], ['noventa', '90'],
+                    ['oitenta e nove', '89'], ['oitenta', '80'],
+                    ['setenta e nove', '79'], ['setenta', '70'],
+                    ['sessenta e nove', '69'], ['sessenta', '60'],
+                    ['cinquenta e nove', '59'], ['cinquenta', '50'],
+                    ['quarenta e nove', '49'], ['quarenta', '40'],
+                    ['trinta e nove', '39'], ['trinta', '30'],
+                    ['vinte e nove', '29'], ['vinte e oito', '28'], ['vinte e sete', '27'], ['vinte e seis', '26'], ['vinte e cinco', '25'], ['vinte e quatro', '24'], ['vinte e tres', '23'], ['vinte e dois', '22'], ['vinte e um', '21'], ['vinte', '20'],
+                    ['dezenove', '19'], ['dezessete', '17'], ['dezesseis', '16'], ['quinze', '15'], ['quatorze', '14'], ['treze', '13'], ['doze', '12'], ['onze', '11'], ['dez', '10'],
+                    ['nove', '9'], ['oito', '8'], ['sete', '7'], ['seis', '6'], ['cinco', '5'], ['quatro', '4'], ['tres', '3'], ['dois', '2'], ['um', '1']
+                ];
+                compostas.forEach(([extenso, num]) => {
+                    const regex = new RegExp('\\b' + extenso + '\\b', 'gi');
+                    s = s.replace(regex, num);
+                });
+                return s;
+            }
+
             function parseReferencia(raw) {
                 if (!raw || typeof raw !== 'string') return null;
                 let s = raw.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
                 if (!s) return null;
+                s = converterNumerosPorExtenso(s);
 
                 // 1. Limpeza unificada de prefixos religiosos e ruídos de fala
                 s = s.replace(/\b(?:carta\s+(?:d[oe]\s+ap[oó]stolo\s+\w+\s*)?(?:aos?|a|de)?|ep[ií]stola\s+(?:d[oe]\s+ap[oó]stolo\s+\w+\s*)?(?:aos?|a|de)?|evangelho\s*(?:segundo|de)?\s*(?:sao|s\.)?|epistola\s*(?:de\s+paulo|de\s+sao|de\s+s\.)?|carta\s*(?:de\s+paulo|de\s+sao|de\s+s\.)?|livro\s*(?:de|dos|das|do|da)?|sao|santo|santa|profeta|de\s+paulo|dos\s+apostolos|de\s+salomao|de\s+jeremias|de\s+davi)\b/gi, " ")
